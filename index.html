@@ -871,8 +871,9 @@
   // Deployed Apps Script web app (Execute as "Me", Access "Anyone"). This page
   // is now a static file (e.g. on GitHub Pages) with no Apps Script HTML
   // sandbox, so google.script.run doesn't exist here — all server calls go
-  // through fetch() to this /exec URL instead.
-  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxHt4EZ-EwnC8cuFNeMVKaK18G8EN-TcAvIa5h9hhttGxaeJrbMPS65ulvHY0PuaGmZ_w/exec';
+  const APPS_SCRIPT_URL = (window.location.hostname === 'stockifly.pages.dev' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    ? '/api'
+    : 'https://stockifly.pages.dev/api';
 
   // Reads: plain GET with a query string (no CORS preflight).
   function gsGet(action, params) {
