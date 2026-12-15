@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html data-style="pro">
 <head>
   <meta charset="UTF-8">
+  <script>try{var _s=localStorage.getItem('ui-style');if(_s==='glass'||_s==='pro')document.documentElement.setAttribute('data-style',_s);}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -716,6 +717,151 @@
     /* ============ MITOSIS SEGMENTED THUMB ============ */
     .thumb-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; filter: url(#goo); }
     .seg-thumb { will-change: transform, width, left; }
+    /* ---- style (theme) switcher button, sits beside the light/dark toggle ---- */
+    .style-toggle {
+      position: fixed; top: 20px; right: 92px; z-index: 50;
+      width: 34px; height: 34px; min-width: 34px; padding: 0; border-radius: 50%;
+      background: linear-gradient(150deg, var(--pill-1), var(--pill-2));
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      box-shadow: inset 0 1.5px 0 var(--glass-sh1), inset 0 -6px 10px var(--glass-sh2), 0 8px 20px var(--glass-sh3);
+      color: var(--text); display: flex; align-items: center; justify-content: center;
+    }
+    .style-toggle::after, .style-toggle::before { display: none; }
+    .style-toggle svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ============================================================
+       PROFESSIONAL STYLE (default) — flat, mono, no animation, normal cursor.
+       Everything is scoped to html[data-style="pro"], so the Glass style is untouched.
+       ============================================================ */
+    html[data-style="pro"] {
+      --p-bg:#f5f6f8; --p-surface:#ffffff; --p-subtle:#eef0f3; --p-border:#dfe2e8; --p-border-strong:#c5cad3;
+      --p-btn:#1f2937; --p-btn-text:#ffffff;
+      --text:#111827; --muted:#6b7280;
+      --green:#2f6f4a; --green-bg:rgba(47,111,74,.08);
+      --red:#a33a32;   --red-bg:rgba(163,58,50,.08);
+      --amber:#8a6a1f; --amber-bg:rgba(138,106,31,.09);
+      --accent1:#4b5563; --accent2:#1f2937;
+    }
+    html[data-style="pro"][data-theme="dark"] {
+      --p-bg:#0f1114; --p-surface:#171a1f; --p-subtle:#1e2228; --p-border:#2a2f37; --p-border-strong:#3a404a;
+      --p-btn:#e5e7eb; --p-btn-text:#111827;
+      --text:#e5e7eb; --muted:#9ca3af;
+      --green:#6fbf8e; --green-bg:rgba(111,191,142,.10);
+      --red:#e08a82;   --red-bg:rgba(224,138,130,.10);
+      --amber:#d4b46a; --amber-bg:rgba(212,180,106,.10);
+      --accent1:#d1d5db; --accent2:#f3f4f6;
+    }
+    html[data-style="pro"] body { background: var(--p-bg); animation: none; font-size: 14px; }
+    html[data-style="pro"] .blob, html[data-style="pro"] .aurora, html[data-style="pro"] .grain,
+    html[data-style="pro"] .water-cursor, html[data-style="pro"] .refract-lens,
+    html[data-style="pro"] .splash-layer { display: none !important; }
+    html[data-style="pro"] .glass::before, html[data-style="pro"] .glass::after,
+    html[data-style="pro"] .liquid::before, html[data-style="pro"] .popover::before,
+    html[data-style="pro"] .email-modal::before, html[data-style="pro"] button::after { display: none; }
+
+    html[data-style="pro"] .hero { animation: none; }
+    html[data-style="pro"] .hero h1 {
+      font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: -.02em;
+      background: none; -webkit-text-fill-color: currentColor; color: var(--text);
+      animation: none; text-shadow: none;
+    }
+    html[data-style="pro"] .glass h2, html[data-style="pro"] .section-title, html[data-style="pro"] .summary .card .num,
+    html[data-style="pro"] .popover h3, html[data-style="pro"] .email-modal-header h3 { font-family: 'Inter', sans-serif; }
+    html[data-style="pro"] .popover h3, html[data-style="pro"] .email-modal-header h3 { color: var(--text); }
+
+    html[data-style="pro"] .glass, html[data-style="pro"] .glass:hover {
+      background: var(--p-surface); backdrop-filter: none; -webkit-backdrop-filter: none;
+      border: 1px solid var(--p-border); border-radius: 10px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04);
+      animation: none; transform: none; padding: 26px 28px;
+    }
+    html[data-style="pro"] .summary .card {
+      background: var(--p-surface); border: 1px solid var(--p-border); border-radius: 10px;
+      backdrop-filter: none; box-shadow: none; animation: none;
+    }
+    html[data-style="pro"] .summary .card:hover { transform: none; }
+    html[data-style="pro"] tbody tr { animation: none; }
+    html[data-style="pro"] th { border-bottom: 1px solid var(--p-border-strong); }
+
+    /* buttons — flat, solid, mono (zero-specificity base so specific buttons can still override) */
+    :where(html[data-style="pro"]) button {
+      background: var(--p-btn); color: var(--p-btn-text);
+      border: 1px solid transparent; border-radius: 6px; box-shadow: none;
+    }
+    html[data-style="pro"] button:hover:not(:disabled), html[data-style="pro"] button:active:not(:disabled) { transform: none; filter: brightness(.92); }
+    html[data-style="pro"][data-theme="dark"] button:hover:not(:disabled) { filter: brightness(.88); }
+    html[data-style="pro"] button { padding: 11px 22px; font-size: 14px; font-weight: 600; }
+    html[data-style="pro"] button:disabled { border-color: transparent; background: var(--p-border) !important; color: var(--muted); }
+    html[data-style="pro"] button#compareBtn { background: var(--p-btn); color: var(--p-btn-text); box-shadow: none; }
+    html[data-style="pro"] button.mail { background: var(--p-surface); color: var(--text); border-color: var(--p-border-strong); box-shadow: none; }
+    html[data-style="pro"] .email-add-row button { background: var(--p-btn); color: var(--p-btn-text); box-shadow: none; padding: 9px 18px; }
+    html[data-style="pro"] .file-btn {
+      background: var(--p-surface); color: var(--text); border: 1px solid var(--p-border-strong);
+      border-radius: 6px; box-shadow: none; backdrop-filter: none; padding: 11px 22px; font-size: 14px; font-weight: 600;
+    }
+    html[data-style="pro"] .file-btn:hover { transform: none; background: var(--p-subtle); }
+    html[data-style="pro"] .settings-icon {
+      width: 40px; height: 40px; min-width: 40px; padding: 0; border-radius: 6px;
+      background: var(--p-surface); color: var(--text); border: 1px solid var(--p-border-strong);
+      box-shadow: none; backdrop-filter: none;
+    }
+    html[data-style="pro"] .settings-icon:hover { transform: none; background: var(--p-subtle); }
+    html[data-style="pro"] .info-icon {
+      background: var(--p-subtle); color: var(--text); border: 1px solid var(--p-border-strong);
+      box-shadow: none; padding: 0; border-radius: 50%; font-size: 12px;
+    }
+    html[data-style="pro"] .info-icon:hover { transform: none; box-shadow: none; background: var(--p-border); }
+    html[data-style="pro"] .email-modal-close { background: var(--p-subtle); color: var(--text); border: none; padding: 0; border-radius: 6px; }
+    html[data-style="pro"] .email-modal-close:hover { transform: none; background: var(--p-border); }
+    html[data-style="pro"] .email-row .email-del { background: transparent; color: var(--red); border: none; padding: 0; border-radius: 6px; }
+    html[data-style="pro"] .email-row .email-del:hover { transform: none; background: var(--red-bg); color: var(--red); }
+
+    /* segmented control */
+    html[data-style="pro"] .segmented {
+      background: var(--p-subtle); border: 1px solid var(--p-border); border-radius: 8px;
+      backdrop-filter: none; box-shadow: none; padding: 3px; gap: 0;
+    }
+    html[data-style="pro"] .thumb-layer { filter: none; }
+    html[data-style="pro"] .segmented .seg-thumb {
+      top: 3px; bottom: 3px; left: 3px; width: calc(33.333% - 2px);
+      background: var(--p-surface); border: 1px solid var(--p-border-strong); border-radius: 6px !important;
+      box-shadow: 0 1px 2px rgba(0,0,0,.08); animation: none; transform: none;
+      transition: left .18s ease, width .18s ease;
+    }
+    html[data-style="pro"] .segmented button.seg-btn { border-radius: 6px; padding: 8px 20px; background: transparent; border: none; color: var(--muted); }
+    html[data-style="pro"] .segmented button.seg-btn.active { color: var(--text); }
+    html[data-style="pro"] .segmented button.seg-btn:hover:not(:disabled) { filter: none; }
+
+    /* inputs, pills, overlays */
+    html[data-style="pro"] .sync-pill { border: 1px solid var(--p-border-strong); border-radius: 6px; background: var(--p-surface); }
+    html[data-style="pro"] .sync-pill.clickable:hover { background: var(--p-subtle); border-color: var(--p-border-strong); }
+    html[data-style="pro"] .sync-dot.loading { animation: none; }
+    html[data-style="pro"] .table-search { border-radius: 6px; background: var(--p-surface); border: 1px solid var(--p-border-strong); }
+    html[data-style="pro"] .table-search:focus { border-color: var(--accent2); box-shadow: 0 0 0 3px rgba(107,114,128,.25); }
+    html[data-style="pro"] .email-add-row input[type="email"] {
+      border-radius: 6px; background: var(--p-surface); box-shadow: none; border: 1px solid var(--p-border-strong);
+    }
+    html[data-style="pro"] .email-row { background: var(--p-subtle); box-shadow: none; border-radius: 6px; animation: none; }
+    html[data-style="pro"] .popover, html[data-style="pro"] .email-modal {
+      background: var(--p-surface); backdrop-filter: none; -webkit-backdrop-filter: none;
+      border: 1px solid var(--p-border-strong); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.18); animation: none;
+    }
+    html[data-style="pro"] .popover code { background: var(--p-subtle); color: var(--text); }
+    html[data-style="pro"] .modal-overlay { backdrop-filter: none; animation: none; background: rgba(15,17,20,.45); }
+
+    /* light/dark toggle in the pro style: flat switch */
+    html[data-style="pro"] .theme-toggle {
+      background: var(--p-border-strong); border: none; box-shadow: none;
+      backdrop-filter: none; -webkit-backdrop-filter: none; padding: 3px;
+    }
+    html[data-style="pro"] .theme-toggle .knob { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); color: #111827; font-size: 14px; }
+    html[data-style="pro"][data-theme="dark"] .theme-toggle .knob { background: var(--p-surface); color: var(--text); }
+    html[data-style="pro"] .style-toggle {
+      background: var(--p-surface); border: 1px solid var(--p-border-strong); border-radius: 8px;
+      box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; color: var(--text); padding: 0;
+    }
+    html[data-style="pro"] .style-toggle:hover { background: var(--p-subtle); }
   </style>
 </head>
 <body>
@@ -758,6 +904,10 @@
 
   <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
     <span class="knob">☀️</span>
+  </button>
+
+  <button type="button" class="style-toggle" id="styleToggle" aria-label="Switch visual style" title="Style: Professional (click for Glass)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
   </button>
 
   <div class="wrap">
@@ -958,6 +1108,7 @@
     window.addEventListener('load', snap);
     window.addEventListener('resize', snap);
     snap();
+    window.positionThumbSnap = snap;
   })();
 
   // ---------- Info popover (fixed-position, robust) ----------
@@ -1343,17 +1494,20 @@
     const layer = document.getElementById('splashLayer');
 
     if (!isCoarse) {
-      document.body.classList.add('water-active');
+      window.__waterOK = true;
       let mx = innerWidth / 2, my = innerHeight / 2, lx = mx, ly = my;
       document.addEventListener('mousemove', function (e) {
         mx = e.clientX; my = e.clientY;
         cursor.style.transform = 'translate(' + mx + 'px,' + my + 'px) translate(-50%,-70%) rotate(-45deg)';
       });
-      (function raf() {
+      let rafOn = false;
+      function raf() {
+        if (document.documentElement.getAttribute('data-style') !== 'glass') { rafOn = false; return; }
         lx += (mx - lx) * 0.16; ly += (my - ly) * 0.16;
         lens.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
         requestAnimationFrame(raf);
-      })();
+      }
+      window.startWaterFX = function () { if (!rafOn) { rafOn = true; raf(); } };
       document.addEventListener('mousedown', function () { cursor.classList.add('pressed'); });
       document.addEventListener('mouseup', function () { cursor.classList.remove('pressed'); });
     }
@@ -1363,6 +1517,7 @@
     });
 
     window.makeSplash = function (x, y, big) {
+      if (document.documentElement.getAttribute('data-style') !== 'glass') return;
       const rings = big ? 3 : 2;
       for (let i = 0; i < rings; i++) {
         const ring = document.createElement('div');
@@ -1438,19 +1593,40 @@
     };
   })();
 
-  // ---------- THEME TOGGLE ----------
+  // ---------- THEME TOGGLE (light/dark) + STYLE SWITCH (Professional / Glass) ----------
   (function setupTheme() {
+    const root = document.documentElement;
     const btn = document.getElementById('themeToggle');
-    let isDark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+    const styleBtn = document.getElementById('styleToggle');
+    let isDark = false; // light mode by default
+
     function applyTheme() {
-      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-      btn.querySelector('.knob').textContent = isDark ? '🌙' : '☀️';
+      root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      const glass = root.getAttribute('data-style') === 'glass';
+      btn.querySelector('.knob').textContent = glass ? (isDark ? '\u{1F319}' : '\u2600\uFE0F') : (isDark ? '\u263E' : '\u2600\uFE0E');
     }
-    applyTheme();
+    function applyStyle(style, save) {
+      root.setAttribute('data-style', style);
+      const glass = style === 'glass';
+      document.body.classList.toggle('water-active', glass && window.__waterOK === true);
+      if (glass && window.startWaterFX) window.startWaterFX();
+      styleBtn.title = 'Style: ' + (glass ? 'Glass' : 'Professional') + ' (click for ' + (glass ? 'Professional' : 'Glass') + ')';
+      if (save) { try { localStorage.setItem('ui-style', style); } catch (e) {} }
+      applyTheme();
+      if (window.positionThumbSnap) window.positionThumbSnap();
+    }
+
+    applyStyle(root.getAttribute('data-style') === 'glass' ? 'glass' : 'pro', false);
+
     btn.addEventListener('click', function () {
       isDark = !isDark;
       applyTheme();
       const r = btn.getBoundingClientRect();
+      if (window.makeSplash) makeSplash(r.left + r.width / 2, r.top + r.height / 2, true);
+    });
+    styleBtn.addEventListener('click', function () {
+      applyStyle(root.getAttribute('data-style') === 'glass' ? 'pro' : 'glass', true);
+      const r = styleBtn.getBoundingClientRect();
       if (window.makeSplash) makeSplash(r.left + r.width / 2, r.top + r.height / 2, true);
     });
   })();
@@ -1458,6 +1634,7 @@
   // ---------- SEGMENTED "MITOSIS" MORPH + WATER TRAIL ----------
   const _origSetMatchBasis = setMatchBasis;
   setMatchBasis = function (value, btn) {
+    if (document.documentElement.getAttribute('data-style') !== 'glass') { return _origSetMatchBasis(value, btn); }
     const thumbLayer = document.getElementById('thumbLayer');
     const thumb = document.getElementById('segThumb');
     const splashLayer = document.getElementById('splashLayer');
